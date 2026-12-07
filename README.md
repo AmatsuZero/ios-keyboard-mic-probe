@@ -1,6 +1,6 @@
 # Keyboard Mic Probe
 
-一个最小的 iOS 键盘扩展实验工程：在键盘扩展里放一个 `WKWebView`，页面调用 `getUserMedia({audio:true})`，把授权状态和音频采样情况以 JSONL 事件写到 App Group 共享容器，供主 App 查看和导出。
+一个最小的 iOS 键盘扩展实验工程：在键盘扩展里放一个 `WKWebView`，页面调用 `getUserMedia({audio:true})`，把授权状态和音频采样情况以 JSON 事件显示在键盘页面上，同时用 `os_log` 输出，便于截图和 `sysdiagnose` 取证。
 
 配套文章：[iOS 语音输入法为什么要在键盘里放一个 WKWebView？](https://github.com/AmatsuZero/LastStand/blob/master/content/posts/ios-keyboard-webkit-microphone-boundary/index.md)
 
@@ -16,14 +16,14 @@
 
 ```
 project.yml                      # xcodegen 配置
-App/                             # Host App：说明、日志查看/复制/清空
-Keyboard/KeyboardViewController.swift  # 键盘扩展：WKWebView + JS Bridge
+App/                             # Host App：安装与操作说明
+Keyboard/KeyboardViewController.swift  # 键盘扩展：WKWebView + JS Bridge + os_log
 Keyboard/probe.html              # 页面：getUserMedia + AnalyserNode RMS
 ```
 
 - Bundle ID：`com.amatsuzero.KeyboardMicProbe` / `com.amatsuzero.KeyboardMicProbe.Keyboard`
-- App Group：`group.com.amatsuzero.KeyboardMicProbe`
-- 键盘扩展设置 `RequestsOpenAccess = true`（写共享容器需要完全访问）
+- 不依赖 App Group 或共享容器：事件直接显示在键盘页面上，并写入 `os_log`（subsystem `com.amatsuzero.KeyboardMicProbe`，category `probe`）
+- 键盘扩展设置 `RequestsOpenAccess = true`
 
 ## 构建
 
@@ -49,7 +49,7 @@ xcodebuild -project KeyboardMicProbe.xcodeproj \
 
 1. 安装 Host App 后，到 **设置 > 通用 > 键盘 > 键盘 > 添加新键盘**，启用 **Mic Probe**，并打开**允许完全访问**。
 2. 打开备忘录，切到 Mic Probe 键盘，点 **Start Mic**，观察系统提示；允许后对着麦克风说几秒，再点 **Stop**。
-3. 打开 Host App 刷新日志，复制导出。日志事件包括：
+3. 键盘页面上的事件列表就是实验记录，也可从 `os_log` 导出。事件包括：
    - `page.ready`、`keyboard.ready`：页面/键盘启动，`secureContext`、`hasFullAccess`、系统版本
    - `getUserMedia.begin/granted/failed`：授权结果、轨道信息
    - `audio.rms`：每秒一次的 RMS 与峰值，确认真有采样

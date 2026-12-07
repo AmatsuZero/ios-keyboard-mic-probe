@@ -19,8 +19,6 @@ targets:
     dependencies:
       - target: KeyboardMicProbeKeyboard
         embed: true
-    entitlements:
-      path: App/KeyboardMicProbe.entitlements
     info:
       path: App/Info.plist
       properties:
@@ -34,8 +32,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.amatsuzero.KeyboardMicProbe.Keyboard
     sources:
       - path: Keyboard
-    entitlements:
-      path: Keyboard/Keyboard.entitlements
     info:
       path: Keyboard/Info.plist
       properties:
@@ -43,5 +39,6 @@ targets:
         NSExtension:
           NSExtensionAttributes:
             RequestsOpenAccess: true
+            PrimaryLanguage: en-US
           NSExtensionPointIdentifier: com.apple.keyboard-service
           NSExtensionPrincipalClass: KeyboardMicProbeKeyboard.KeyboardViewController

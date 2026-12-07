@@ -3,12 +3,7 @@ import WebKit
 import os
 
 final class KeyboardViewController: UIInputViewController, WKScriptMessageHandler {
-    private static let groupID = "group.com.amatsuzero.KeyboardMicProbe"
     private static let logger = OSLog(subsystem: "com.amatsuzero.KeyboardMicProbe", category: "probe")
-
-    private let logURL = FileManager.default
-        .containerURL(forSecurityApplicationGroupIdentifier: groupID)?
-        .appendingPathComponent("probe.jsonl")
 
     private var webView: WKWebView!
 
@@ -49,8 +44,14 @@ final class KeyboardViewController: UIInputViewController, WKScriptMessageHandle
         // which getUserMedia requires, without needing a network fetch.
         webView.loadHTMLString(html, baseURL: URL(string: "https://keyboardmicprobe.local/"))
 
+        // Tell the system we provide our own dictation key, so it does not try
+        // to resolve a dictation language for this third-party keyboard.
+        hasDictationKey = true
+
         log("keyboard.ready", [
             "hasFullAccess": hasFullAccess,
+            "hasDictationKey": hasDictationKey,
+            "primaryLanguage": primaryLanguage ?? "<nil>",
             "os": UIDevice.current.systemVersion,
             "model": UIDevice.current.model,
         ])
@@ -97,16 +98,5 @@ final class KeyboardViewController: UIInputViewController, WKScriptMessageHandle
         }
 
         os_log("%{public}s", log: Self.logger, type: .info, line)
-
-        guard let url = logURL else { return }
-        if !FileManager.default.fileExists(atPath: url.path) {
-            try? "".write(to: url, atomically: true, encoding: .utf8)
-        }
-        guard let handle = try? FileHandle(forWritingTo: url) else { return }
-        defer { try? handle.close() }
-        handle.seekToEndOfFile()
-        if let data = (line + "\n").data(using: .utf8) {
-            try? handle.write(contentsOf: data)
-        }
     }
 }
