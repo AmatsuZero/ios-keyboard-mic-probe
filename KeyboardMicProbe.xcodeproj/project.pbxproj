@@ -1,0 +1,426 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		388FD7C86069B7CDD4374CB2 /* KeyboardMicProbeKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E3B1DE521C2D5A578D31A8A7 /* KeyboardMicProbeKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		418EEECCCA56ACA3B2F1C0C4 /* probe.html in Resources */ = {isa = PBXBuildFile; fileRef = CF616BB14918463C016345A4 /* probe.html */; };
+		AA1E11F65744057AB6D04EB2 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14669551027D86A659B30980 /* KeyboardViewController.swift */; };
+		C0085258BA75604F4392AE95 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09E3006E511B3E8E596CF2A /* ContentView.swift */; };
+		E287E07D5B050D191DE7FA04 /* KeyboardMicProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDACABD18CC3B9057B515AD4 /* KeyboardMicProbeApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		381380182F36FE38E8CA2F91 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4B038F9FC27B330C665889ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D988828F5C71951B5FF679A9;
+			remoteInfo = KeyboardMicProbeKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1D8FBA1A3F97E238A6011EFA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				388FD7C86069B7CDD4374CB2 /* KeyboardMicProbeKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		14669551027D86A659B30980 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		1720465B1A2A123890190633 /* KeyboardMicProbe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardMicProbe.entitlements; sourceTree = "<group>"; };
+		3FA85DD1F9E685A3DC093BFC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6ACF60FEA8E3B5C8D47C6146 /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
+		ABC08FDC268715E9C761E44F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CF616BB14918463C016345A4 /* probe.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = probe.html; sourceTree = "<group>"; };
+		D09E3006E511B3E8E596CF2A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D9B8B3305E7681A25E26C876 /* KeyboardMicProbe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KeyboardMicProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3B1DE521C2D5A578D31A8A7 /* KeyboardMicProbeKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KeyboardMicProbeKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDACABD18CC3B9057B515AD4 /* KeyboardMicProbeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardMicProbeApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		B37620485BEBBC2A960B902C /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				3FA85DD1F9E685A3DC093BFC /* Info.plist */,
+				6ACF60FEA8E3B5C8D47C6146 /* Keyboard.entitlements */,
+				14669551027D86A659B30980 /* KeyboardViewController.swift */,
+				CF616BB14918463C016345A4 /* probe.html */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		C16BD6A40AFBA22D45094B4A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9B8B3305E7681A25E26C876 /* KeyboardMicProbe.app */,
+				E3B1DE521C2D5A578D31A8A7 /* KeyboardMicProbeKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EECA1CB3EDDA854F3A0A69D6 = {
+			isa = PBXGroup;
+			children = (
+				FEA45AA363DCBB667BADBDCA /* App */,
+				B37620485BEBBC2A960B902C /* Keyboard */,
+				C16BD6A40AFBA22D45094B4A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FEA45AA363DCBB667BADBDCA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D09E3006E511B3E8E596CF2A /* ContentView.swift */,
+				ABC08FDC268715E9C761E44F /* Info.plist */,
+				1720465B1A2A123890190633 /* KeyboardMicProbe.entitlements */,
+				EDACABD18CC3B9057B515AD4 /* KeyboardMicProbeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BD36ED46AF94B97078A5BEA7 /* KeyboardMicProbe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DF590E278E1F6BC45017D4C1 /* Build configuration list for PBXNativeTarget "KeyboardMicProbe" */;
+			buildPhases = (
+				9988AD5AB0F229B787E52312 /* Sources */,
+				1D8FBA1A3F97E238A6011EFA /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				058F350D16B702901495DC5E /* PBXTargetDependency */,
+			);
+			name = KeyboardMicProbe;
+			packageProductDependencies = (
+			);
+			productName = KeyboardMicProbe;
+			productReference = D9B8B3305E7681A25E26C876 /* KeyboardMicProbe.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D988828F5C71951B5FF679A9 /* KeyboardMicProbeKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF0D2FD18FC1AC5E88F24ED9 /* Build configuration list for PBXNativeTarget "KeyboardMicProbeKeyboard" */;
+			buildPhases = (
+				06C545037A926D36AFEFE108 /* Sources */,
+				F3805462D8445C866FE577CE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeyboardMicProbeKeyboard;
+			packageProductDependencies = (
+			);
+			productName = KeyboardMicProbeKeyboard;
+			productReference = E3B1DE521C2D5A578D31A8A7 /* KeyboardMicProbeKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4B038F9FC27B330C665889ED /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 2AF5A12A5D5203FE81963DF3 /* Build configuration list for PBXProject "KeyboardMicProbe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EECA1CB3EDDA854F3A0A69D6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C16BD6A40AFBA22D45094B4A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BD36ED46AF94B97078A5BEA7 /* KeyboardMicProbe */,
+				D988828F5C71951B5FF679A9 /* KeyboardMicProbeKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F3805462D8445C866FE577CE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				418EEECCCA56ACA3B2F1C0C4 /* probe.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		06C545037A926D36AFEFE108 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1E11F65744057AB6D04EB2 /* KeyboardViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9988AD5AB0F229B787E52312 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0085258BA75604F4392AE95 /* ContentView.swift in Sources */,
+				E287E07D5B050D191DE7FA04 /* KeyboardMicProbeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		058F350D16B702901495DC5E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D988828F5C71951B5FF679A9 /* KeyboardMicProbeKeyboard */;
+			targetProxy = 381380182F36FE38E8CA2F91 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		44222322042A94E5B157E28A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amatsuzero.KeyboardMicProbe.Keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A29B958D306E2EF5096B62BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/KeyboardMicProbe.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amatsuzero.KeyboardMicProbe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B26125BD891214CCB4F8306F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amatsuzero.KeyboardMicProbe.Keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CFFAB90784ED9ED4701BEC93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FB1D9B798CB6B26B9C009A11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FBF5F31B444B65B9C0441B03 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/KeyboardMicProbe.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amatsuzero.KeyboardMicProbe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2AF5A12A5D5203FE81963DF3 /* Build configuration list for PBXProject "KeyboardMicProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB1D9B798CB6B26B9C009A11 /* Debug */,
+				CFFAB90784ED9ED4701BEC93 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CF0D2FD18FC1AC5E88F24ED9 /* Build configuration list for PBXNativeTarget "KeyboardMicProbeKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44222322042A94E5B157E28A /* Debug */,
+				B26125BD891214CCB4F8306F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DF590E278E1F6BC45017D4C1 /* Build configuration list for PBXNativeTarget "KeyboardMicProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A29B958D306E2EF5096B62BE /* Debug */,
+				FBF5F31B444B65B9C0441B03 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4B038F9FC27B330C665889ED /* Project object */;
+}

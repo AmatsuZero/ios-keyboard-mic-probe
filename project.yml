@@ -1,0 +1,47 @@
+name: KeyboardMicProbe
+options:
+  bundleIdPrefix: com.amatsuzero
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  KeyboardMicProbe:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.amatsuzero.KeyboardMicProbe
+    sources:
+      - path: App
+    dependencies:
+      - target: KeyboardMicProbeKeyboard
+        embed: true
+    entitlements:
+      path: App/KeyboardMicProbe.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Keyboard Mic Probe
+        UILaunchScreen: {}
+  KeyboardMicProbeKeyboard:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.amatsuzero.KeyboardMicProbe.Keyboard
+    sources:
+      - path: Keyboard
+    entitlements:
+      path: Keyboard/Keyboard.entitlements
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Mic Probe
+        NSExtension:
+          NSExtensionAttributes:
+            RequestsOpenAccess: true
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: KeyboardMicProbeKeyboard.KeyboardViewController

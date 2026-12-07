@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Mic Probe</title>
+<style>
+  body { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; margin: 8px; }
+  .row { display: flex; gap: 8px; margin-bottom: 6px; }
+  button { padding: 8px 12px; font-size: 13px; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 10px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="row">
+  <button id="start">Start Mic</button>
+  <button id="stop">Stop</button>
+  <button id="insert">Insert Text</button>
+</div>
+<div id="state">idle</div>
+<pre id="log"></pre>
+<script>
+const stateEl = document.getElementById('state');
+const logEl = document.getElementById('log');
+let stream = null, ctx = null, raf = 0, samples = 0, peak = 0;
+
+function post(event, detail) {
+  const msg = JSON.stringify({ event, detail: detail || {}, ts: Date.now() });
+  try { window.webkit.messageHandlers.probe.postMessage(msg); } catch (e) {}
+  logEl.textContent += msg + '\n';
+}
+
+function setState(s) {
+  stateEl.textContent = s;
+  post('ui.state', { state: s });
+}
+
+async function start() {
+  post('getUserMedia.begin', {
+    secureContext: window.isSecureContext,
+    origin: location.origin,
+    hasMediaDevices: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+  });
+  setState('requesting');
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const tracks = stream.getAudioTracks().map(t => ({
+      label: t.label,
+      enabled: t.enabled,
+      readyState: t.readyState,
+      settings: t.getSettings()
+    }));
+    post('getUserMedia.granted', { tracks });
+
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    const an = ctx.createAnalyser();
+    an.fftSize = 2048;
+    src.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    samples = 0; peak = 0; let lastReport = 0;
+
+    function tick(now) {
+      an.getFloatTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      const rms = Math.sqrt(sum / buf.length);
+      if (rms > peak) peak = rms;
+      samples++;
+      if (now - lastReport > 1000) {
+        post('audio.rms', { rms: +rms.toFixed(5), peak: +peak.toFixed(5), samples });
+        lastReport = now;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    setState('recording');
+    tick(performance.now());
+  } catch (e) {
+    post('getUserMedia.failed', { name: e && e.name, message: e && e.message });
+    setState('failed');
+  }
+}
+
+function stop() {
+  if (raf) cancelAnimationFrame(raf);
+  if (ctx) { ctx.close().catch(() => {}); ctx = null; }
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  post('stopped', { samples, peak: +peak.toFixed(5) });
+  setState('idle');
+}
+
+document.getElementById('start').onclick = start;
+document.getElementById('stop').onclick = stop;
+document.getElementById('insert').onclick = () => {
+  post('insert.request', { text: 'probe ' + Date.now() + ' ' });
+};
+
+post('page.ready', {
+  secureContext: window.isSecureContext,
+  hasMediaDevices: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+});
+</script>
+</body>
+</html>
